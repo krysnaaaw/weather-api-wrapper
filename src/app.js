@@ -1,10 +1,13 @@
 // File: src/app.js
 const express = require('express');
 const weatherRoutes = require('./routes/weatherRoutes');
+const rateLimiter = require('./middleware/rateLimiter');
 
 const app = express();
 
 app.use(express.json());
+
+app.use(rateLimiter);
 
 app.get('/', (req, res) => {
   res.status(200).json({
